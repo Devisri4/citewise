@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/8MmrdCakA+TbUNrg2DJ18z/vQcE</id>
+  <title>arXiv Query: search_query=all:hallucination OR all:detection&amp;id_list=&amp;start=0&amp;max_results=2</title>
+  <updated>2026-11-28T20:21:21Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:hallucination+OR+all:detection&amp;start=0&amp;max_results=2&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>2</opensearch:itemsPerPage>
+  <opensearch:totalResults>286414</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2606.06959v1</id>
+    <title>OpenHalDet: A Unified Benchmark for Hallucination Detection across Diverse Generation Scenarios</title>
+    <updated>2026-06-05T06:38:40Z</updated>
+    <link href="https://arxiv.org/abs/2606.06959v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.06959v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Hallucination detection is essential for the reliable deployment of large language models (LLMs). However, existing evaluations face two core challenges: inconsistent inference configuration and evaluation, and limited coverage of downstream domains and tasks. Consequently, reported detector performance is often difficult to compare, reproduce, and generalize beyond specific experimental settings. We introduce OpenHalDet, a unified benchmark for hallucination detection across diverse generation scenarios. OpenHalDet standardizes the evaluation pipeline, from prompt construction and response generation to truthfulness annotation, detector scoring, and metric computation. It supports heterogeneous detector families under different access settings, including black-box methods that use only generated outputs, gray-box methods that rely on probability-based signals, and white-box methods that exploit internal model signals. By bringing diverse tasks, models, and detectors into a shared framework, OpenHalDet enables controlled comparison and provides a systematic view of how different detection paradigms behave in LLM applications. We release OpenHalDet as an open and extensible codebase to facilitate reproducible evaluation and future development of hallucination detection methods. The code and datasets are available at https://github.com/Nellie179/Hallucination-Detection.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-05T06:38:40Z</published>
+    <arxiv:comment>Preprint. Code and data are available at https://github.com/Nellie179/Hallucination-Detection</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Xinyi Li</name>
+    </author>
+    <author>
+      <name>Zhen Fang</name>
+    </author>
+    <author>
+      <name>Yongxin Deng</name>
+    </author>
+    <author>
+      <name>Jinyuan Luo</name>
+    </author>
+    <author>
+      <name>Hongnan Ma</name>
+    </author>
+    <author>
+      <name>Changdae Oh</name>
+    </author>
+    <author>
+      <name>Zijing Shi</name>
+    </author>
+    <author>
+      <name>Shanshan Ye</name>
+    </author>
+    <author>
+      <name>Hanchen Wang</name>
+    </author>
+    <author>
+      <name>Shu-Lin Chen</name>
+    </author>
+    <author>
+      <name>Yadan Luo</name>
+    </author>
+    <author>
+      <name>Mengyue Yang</name>
+    </author>
+    <author>
+      <name>Sean Du</name>
+    </author>
+    <author>
+      <name>Sharon Li</name>
+    </author>
+    <author>
+      <name>Ling Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.09886v2</id>
+    <title>Probabilistic distances-based hallucination detection in LLMs with RAG</title>
+    <updated>2026-02-24T19:13:55Z</updated>
+    <link href="https://arxiv.org/abs/2506.09886v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.09886v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Detecting hallucinations in large language models (LLMs) is critical for their safety in many applications. Without proper detection, these systems often provide harmful, unreliable answers. In recent years, LLMs have been actively used in retrieval-augmented generation (RAG) settings. However, hallucinations remain even in this setting, and while numerous hallucination detection methods have been proposed, most approaches are not specifically designed for RAG systems. To overcome this limitation, we introduce a hallucination detection method based on estimating the distances between the distributions of prompt token embeddings and language model response token embeddings. The method examines the geometric structure of token hidden states to reliably extract a signal of factuality in text, while remaining friendly to long sequences. Extensive experiments demonstrate that our method achieves state-of-the-art or competitive performance. It also has transferability from solving the NLI task to the hallucination detection task, making it a fully unsupervised and efficient method with a competitive performance on the final task.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-11T15:59:15Z</published>
+    <arxiv:comment>Updated approach to constructing a hallucination detection score. Added results from experiments with the NLI task. The approach with trainable deep kernels has been removed, with a focus on the unsupervised approach</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Rodion Oblovatny</name>
+    </author>
+    <author>
+      <name>Alexandra Kuleshova</name>
+    </author>
+    <author>
+      <name>Konstantin Polev</name>
+    </author>
+    <author>
+      <name>Alexey Zaytsev</name>
+    </author>
+  </entry>
+</feed>

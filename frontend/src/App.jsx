@@ -1,21 +1,27 @@
-import { useEffect, useState } from 'react';
+import { Link, Route, Routes } from 'react-router-dom';
+import Layout from './components/Layout.jsx';
+import Home from './pages/Home.jsx';
+import ReportPage from './pages/ReportPage.jsx';
 
-// Step 1 skeleton: proves the page can reach the backend. The real UI comes in step 7.
-export default function App() {
-  const [status, setStatus] = useState('checking');
-
-  useEffect(() => {
-    fetch('/api/info')
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('bad status'))))
-      .then((data) => setStatus(data.status))
-      .catch(() => setStatus('offline'));
-  }, []);
-
+function NotFound() {
   return (
-    <main style={{ fontFamily: 'system-ui, sans-serif', maxWidth: 640, margin: '4rem auto', padding: '0 1rem' }}>
-      <h1>CiteWise</h1>
-      <p>Research reports where every claim is backed by a verified quote.</p>
-      <p data-testid="backend-status">Backend: {status}</p>
-    </main>
+    <div className="space-y-3 text-center">
+      <h1 className="text-2xl font-bold text-brand-900">Page not found</h1>
+      <Link to="/" className="text-brand-700 hover:underline">
+        Back to CiteWise
+      </Link>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <Layout>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/r/:id" element={<ReportPage />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Layout>
   );
 }

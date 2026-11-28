@@ -63,8 +63,8 @@ share links          rate limits
 
 | # | Step | Done when | Status |
 |---|---|---|---|
-| 1 | Repo, Spring Boot + React skeletons, CI | Build green in CI | Built, backend tests pass locally; CI result pending push |
-| 2 | Source clients (Wikipedia, arXiv, OpenAlex, HN, GitHub, Stack Exchange), allowlist, Redis cache | Unit tests with recorded responses pass | |
+| 1 | Repo, Spring Boot + React skeletons, CI | Build green in CI | Done (CI green) |
+| 2 | Source clients (Wikipedia, arXiv, OpenAlex, HN, GitHub, Stack Exchange), allowlist, Redis cache | Unit tests with recorded responses pass | Next |
 | 3 | Planner: question -> sub-questions (AI, structured output) | Tests pass | |
 | 4 | Parallel researchers: search, read, extract quoted notes | Tests pass | |
 | 5 | Writer + verifier: cited report, quote check, drop unproven claims, flag conflicts | Real report via HTTP | |

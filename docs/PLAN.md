@@ -63,14 +63,14 @@ share links          rate limits
 
 | # | Step | Done when | Status |
 |---|---|---|---|
-| 1 | Repo, Spring Boot + React skeletons, CI | Build green in CI | Built, backend tests pass locally; CI result pending push |
-| 2 | Source clients (Wikipedia, arXiv, OpenAlex, HN, GitHub, Stack Exchange), allowlist, Redis cache | Unit tests with recorded responses pass | |
-| 3 | Planner: question -> sub-questions (AI, structured output) | Tests pass | |
-| 4 | Parallel researchers: search, read, extract quoted notes | Tests pass | |
-| 5 | Writer + verifier: cited report, quote check, drop unproven claims, flag conflicts | Real report via HTTP | |
-| 6 | SSE progress + Postgres saved reports with share links | Works via HTTP | |
-| 7 | React UI: question box, live progress, report with sources and confidence | Works in the browser | |
-| 8 | Rate limit, deploy (Neon + Upstash + Render + Vercel), README, screenshots, small eval (10 questions, % claims verified) | Live demo link | |
+| 1 | Repo, Spring Boot + React skeletons, CI | Build green in CI | Done (CI green) |
+| 2 | Source clients (Wikipedia, arXiv, OpenAlex, HN, GitHub, Stack Exchange), allowlist, Redis cache | Unit tests with recorded responses pass | Done (50 tests, live-checked against all six APIs) |
+| 3 | Planner: question -> sub-questions (AI, structured output) | Tests pass | Built (see PlannerTest) |
+| 4 | Parallel researchers: search, read, extract quoted notes | Tests pass | Built (parallelism proven by test) |
+| 5 | Writer + verifier: cited report, quote check, drop unproven claims, flag conflicts | Real report via HTTP | Built; fake-AI tests pass. Live report needs GROQ_API_KEY |
+| 6 | SSE progress + Postgres saved reports with share links | Works via HTTP | Built; MockMvc tests pass (SSE, share links, limits) |
+| 7 | React UI: question box, live progress, report with sources and confidence | Works in the browser | Built; Vitest runs in CI |
+| 8 | Rate limit, deploy (Neon + Upstash + Render + Vercel), README, screenshots, small eval (10 questions, % claims verified) | Live demo link | Code, config, eval runner and docs done; deploy and eval run are Devi's (docs/DEPLOY.md) |
 
 Done when a question on the live site produces a report in which every shown claim links to a quote that
 really exists in its source, and the README reports the measured verified-claim rate.

@@ -1,5 +1,5 @@
 # Render Blueprint: creates the CiteWise backend on Render's free plan.
-# Keys are NOT stored here; Render asks for them when the Blueprint is created.
+# Secrets are NOT stored here; Render asks for them (sync: false) when the Blueprint is created.
 services:
   - type: web
     name: citewise-api
@@ -10,3 +10,18 @@ services:
     dockerfilePath: ./backend/Dockerfile
     healthCheckPath: /actuator/health
     autoDeploy: true
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: FRONTEND_ORIGIN        # e.g. https://citewise.vercel.app
+        sync: false
+      - key: DATABASE_URL           # Neon: postgresql://user:password@host/db?sslmode=require
+        sync: false
+      - key: REDIS_URL              # Upstash: rediss://default:<password>@<host>:6379
+        sync: false
+      - key: CACHE_TYPE
+        value: redis
+      - key: GITHUB_TOKEN           # optional: raises GitHub's limit from 60 to 5000 calls/hour
+        sync: false
+      - key: OPENALEX_API_KEY       # optional: free key from openalex.org
+        sync: false

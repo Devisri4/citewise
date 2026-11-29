@@ -1,0 +1,10 @@
+Kafka vs RabbitMQ for event-driven systems?
+What is the current evidence on LLM hallucination detection?
+Is event sourcing worth the complexity?
+When should a team choose PostgreSQL over MongoDB?
+How do virtual threads in Java 21 compare with reactive programming?
+What are the trade-offs of microservices versus a modular monolith?
+How does Redis compare with Memcached for caching?
+What are the main approaches to retrieval-augmented generation?
+Is Rust a good replacement for C++ in systems programming?
+How do bloom filters work and where are they used?

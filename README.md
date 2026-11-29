@@ -80,7 +80,13 @@ cd frontend && npm test          # Node 22
 $env:CITEWISE_EVAL='true'; $env:GROQ_API_KEY='...'; cd backend; .\mvnw.cmd test -Dtest=EvalRunnerTest
 ```
 
-**Measured verified-claim rate:** _run the evaluation and put the number from docs/EVAL.md here._
+**Measured result (10 questions, live sources and Groq free tier, 2026-11-29):** 61 of 61 claims in the final reports were
+verified word-for-word against their sources, and all 10 questions completed. Full table: [docs/EVAL.md](docs/EVAL.md).
+
+How to read this: every claim a reader sees has passed the check by design, so the 100% shows the pipeline holds together
+end to end, not that the AI never makes things up. The AI's invented or altered quotes are caught earlier, when notes are
+extracted: those are rejected and logged (`Rejected quote ... not found in source text`) and never reach the writer.
+Report depth varies by question because the free sources cover some topics better than others (2 to 9 claims per report).
 
 ## Run locally
 

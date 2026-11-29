@@ -70,7 +70,7 @@ share links          rate limits
 | 5 | Writer + verifier: cited report, quote check, drop unproven claims, flag conflicts | Real report via HTTP | Built; fake-AI tests pass. Live report needs GROQ_API_KEY |
 | 6 | SSE progress + Postgres saved reports with share links | Works via HTTP | Built; MockMvc tests pass (SSE, share links, limits) |
 | 7 | React UI: question box, live progress, report with sources and confidence | Works in the browser | Built; Vitest runs in CI |
-| 8 | Rate limit, deploy (Neon + Upstash + Render + Vercel), README, screenshots, small eval (10 questions, % claims verified) | Live demo link | Done. Live at https://citewise-sandy.vercel.app (backend on Render, Neon Postgres, Upstash Redis). Eval: 61 of 61 claims verified over 10 questions (docs/EVAL.md). Screenshots still to add. |
+| 8 | Rate limit, deploy (Neon + Upstash + Render + Vercel), README, screenshots, small eval (10 questions, % claims verified) | Live demo link | Done. Live at https://citewise-sandy.vercel.app (backend on Render, Neon Postgres, Upstash Redis). Eval: 61 of 61 claims verified over 10 questions (docs/EVAL.md). Report screenshot in the README. |
 
 Done when a question on the live site produces a report in which every shown claim links to a quote that
 really exists in its source, and the README reports the measured verified-claim rate.

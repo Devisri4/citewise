@@ -6,7 +6,11 @@ Ask something like *"Kafka vs RabbitMQ for event-driven systems?"* or *"What is 
 CiteWise plans the research, searches six free open sources in parallel, reads them, and writes a report. Then plain Java
 checks every quote word-for-word against the source text and **drops any claim it cannot prove**. Sources that disagree are flagged.
 
-> Live demo: _add your Vercel link here after deploying (see [docs/DEPLOY.md](docs/DEPLOY.md))_
+> **Live demo: https://citewise-sandy.vercel.app**
+> The backend runs on Render's free plan and sleeps when idle, so the first request after a pause can take about 30 seconds.
+> Each visitor gets 5 reports per hour to protect the free AI quota.
+
+![A CiteWise report: claims verified against their sources, with checked quotes and a share link](docs/screenshots/report.png)
 
 ## Why this is different from "ask an AI"
 
@@ -98,29 +102,4 @@ cd backend && ./mvnw spring-boot:run
 cd frontend && npm install && npm run dev
 ```
 Open http://localhost:5173. With no other setup it uses an in-memory cache and an in-memory H2 database.
-
-## Settings (environment variables)
-
-| Variable | What it does |
-|---|---|
-| `GROQ_API_KEY` | Groq free-tier key (required for reports). |
-| `DATABASE_URL` | Neon Postgres URL (`postgresql://user:pass@host/db?sslmode=require`). Default: in-memory H2. |
-| `CACHE_TYPE=redis` + `REDIS_URL` | Cache source responses in Upstash Redis. Default: in-memory cache. |
-| `FRONTEND_ORIGIN` | Allowed website origin(s) for CORS, comma-separated; wildcards like `https://*.vercel.app` work. |
-| `GITHUB_TOKEN`, `OPENALEX_API_KEY` | Optional; raise the free limits of those APIs. |
-| `SOURCE_CACHE_TTL` | How long a cached source response lives (default `6h`). |
-
-## Project layout
-
-```
-backend/src/main/java/com/devisri/citewise/
-  source/    six source clients, allowlist, HTTP fetcher, cache (memory / Redis)
-  plan/      Planner (AI)
-  research/  parallel researchers, note extractor, quote matcher
-  report/    Writer (AI), Verifier (Java), pipeline service
-  store/     saved reports (JPA + Flyway)
-  api/       REST + SSE endpoints, errors, CORS, rate limiter
-frontend/src/  pages, components, live-progress hook, API layer
-docs/PLAN.md   plan, decisions and step status
-docs/DEPLOY.md free deployment guide (Neon + Upstash + Render + Vercel)
-```
+Deploying your own copy for free: see [docs/DEPLOY.md](docs/DEPLOY.md).

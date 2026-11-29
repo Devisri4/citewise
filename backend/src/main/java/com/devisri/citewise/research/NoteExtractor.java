@@ -6,6 +6,8 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
 
@@ -40,6 +42,8 @@ public class NoteExtractor {
     public record RawNote(int doc, String quote, String point) {
     }
 
+    private static final Logger log = LoggerFactory.getLogger(NoteExtractor.class);
+
     private final ChatClient chat;
 
     public NoteExtractor(ChatClient.Builder chatBuilder) {
@@ -57,7 +61,10 @@ public class NoteExtractor {
         } catch (RuntimeException e) {
             throw AiException.from(e, "The AI could not read the sources. Please try again.");
         }
-        return verified(raw, subQuestion, documents);
+        List<Note> notes = verified(raw, subQuestion, documents);
+        log.info("Extractor: {} documents, AI proposed {} notes, {} kept, for: {}", documents.size(),
+                raw == null || raw.notes() == null ? 0 : raw.notes().size(), notes.size(), subQuestion);
+        return notes;
     }
 
     static String userMessage(String subQuestion, List<SourceDocument> documents) {
@@ -84,6 +91,7 @@ public class NoteExtractor {
             }
             SourceDocument doc = documents.get(r.doc() - 1);
             if (!QuoteMatcher.appearsIn(r.quote(), doc.text())) {
+                log.info("Rejected quote from {} (not found in source text): {}", doc.source(), r.quote());
                 continue;
             }
             String quote = r.quote().strip();

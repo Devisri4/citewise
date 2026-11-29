@@ -94,7 +94,7 @@ public class Researcher {
         for (String name : sq.sources()) {
             Source source = sources.get(name);
             if (source != null) {
-                searches.put(name, executor.submit(() -> source.search(sq.searchQuery(), props.resultsPerSource())));
+                searches.put(name, executor.submit(() -> searchWithFallback(source, sq.searchQuery())));
             }
         }
         Map<String, List<SourceDocument>> found = new LinkedHashMap<>();
@@ -109,6 +109,7 @@ public class Researcher {
             }
         });
 
+        found.forEach((name, docs) -> log.info("Search '{}' on {} returned {} documents", sq.searchQuery(), name, docs.size()));
         List<SourceDocument> chosen = interleave(found, props.maxDocsPerQuestion());
         if (chosen.isEmpty()) {
             return new SubResult(List.of(), List.of(), warnings, null);
@@ -128,6 +129,33 @@ public class Researcher {
             Thread.currentThread().interrupt();
             return new SubResult(List.of(), chosen, warnings, null);
         }
+    }
+
+    /**
+     * Most sources need every query word to match, so a long query often finds nothing. When a search comes back
+     * empty it is retried with fewer words. Errors are not retried (a rate-limited source should not be hit harder).
+     */
+    private List<SourceDocument> searchWithFallback(Source source, String query) {
+        for (String q : withFallbacks(query)) {
+            List<SourceDocument> docs = source.search(q, props.resultsPerSource());
+            if (!docs.isEmpty()) {
+                return docs;
+            }
+        }
+        return List.of();
+    }
+
+    /** At most 3 attempts (free APIs have tight limits): the full query, its first two words, its first word. */
+    static List<String> withFallbacks(String query) {
+        String[] words = query == null ? new String[0] : query.strip().split("\\s+");
+        Set<String> queries = new java.util.LinkedHashSet<>();
+        if (words.length == 0 || words[0].isEmpty()) {
+            return List.of();
+        }
+        queries.add(String.join(" ", words));
+        queries.add(String.join(" ", java.util.Arrays.copyOf(words, Math.min(2, words.length))));
+        queries.add(words[0]);
+        return List.copyOf(queries);
     }
 
     /** Takes one document from each source in turn, so one chatty source cannot crowd out the others. */

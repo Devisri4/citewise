@@ -174,6 +174,41 @@ class ResearcherTest {
     }
 
     @Test
+    void fallbackQueriesAreTheFullQueryThenTwoWordsThenOneWord() {
+        assertThat(Researcher.withFallbacks("Kafka RabbitMQ architecture differences"))
+                .containsExactly("Kafka RabbitMQ architecture differences", "Kafka RabbitMQ", "Kafka");
+        assertThat(Researcher.withFallbacks("  Kafka  RabbitMQ ")).containsExactly("Kafka RabbitMQ", "Kafka");
+        assertThat(Researcher.withFallbacks("Kafka")).containsExactly("Kafka");
+        assertThat(Researcher.withFallbacks("")).isEmpty();
+        assertThat(Researcher.withFallbacks(null)).isEmpty();
+    }
+
+    @Test
+    void anEmptySearchIsRetriedWithFewerWordsButAnErrorIsNot() {
+        var tried = Collections.synchronizedList(new ArrayList<String>());
+        var picky = source("wikipedia", (q, n) -> {
+            tried.add(q);
+            return q.equals("Kafka RabbitMQ")
+                    ? List.of(doc("wikipedia", "Kafka", "Kafka is a distributed event store and platform."))
+                    : List.of();
+        });
+        var broken = source("arxiv", (q, n) -> {
+            tried.add("arxiv:" + q);
+            throw new SourceException("429");
+        });
+
+        ResearchResult result = researcher(new FakeChatModel(p -> QUOTE_FIRST), picky, broken).research(plan(
+                new SubQuestion("Compare?", "Kafka RabbitMQ architecture differences", List.of("wikipedia", "arxiv"))),
+                ProgressListener.NONE);
+
+        assertThat(result.notes()).hasSize(1);
+        assertThat(tried).contains("Kafka RabbitMQ architecture differences", "Kafka RabbitMQ")
+                .doesNotContain("Kafka")
+                .filteredOn(s -> s.startsWith("arxiv:")).hasSize(1);
+        assertThat(result.warnings()).anyMatch(w -> w.contains("arxiv"));
+    }
+
+    @Test
     void interleaveTakesOneDocumentFromEachSourceInTurnAndSkipsDuplicates() {
         Map<String, List<SourceDocument>> found = new LinkedHashMap<>();
         found.put("a", List.of(doc("a", "a1", "t"), doc("a", "a2", "t"), doc("a", "a3", "t")));

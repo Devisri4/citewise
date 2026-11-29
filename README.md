@@ -6,7 +6,9 @@ Ask something like *"Kafka vs RabbitMQ for event-driven systems?"* or *"What is 
 CiteWise plans the research, searches six free open sources in parallel, reads them, and writes a report. Then plain Java
 checks every quote word-for-word against the source text and **drops any claim it cannot prove**. Sources that disagree are flagged.
 
-> Live demo: _add your Vercel link here after deploying (see [docs/DEPLOY.md](docs/DEPLOY.md))_
+> **Live demo: https://citewise-sandy.vercel.app**
+> The backend runs on Render's free plan and sleeps when idle, so the first request after a pause can take about 30 seconds.
+> Each visitor gets 5 reports per hour to protect the free AI quota.
 
 ## Why this is different from "ask an AI"
 
